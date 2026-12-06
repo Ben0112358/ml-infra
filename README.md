@@ -87,6 +87,14 @@ The repo is organized like this:
 - `templates/config.yaml.tmpl` defines the config file structure that will be generated for each run.  
 - `outputs.tf` outputs of the run.
 
+#### Adding a Project
+To add a new project, for example `my_project`:
+
+1. Create `modules/dev/my_project/` and `modules/prod/my_project/`, each with a `main.tf` and a `variables.tf`. Copying `modules/dev/dummy_project/` and `modules/prod/dummy_project/` is the easiest start.
+2. Make sure each `variables.tf` declares the four inputs that `main.tf` passes to every project module: `shared_template_vars`, `config_template_path`, `config_path`, and `docker_network_name`.
+3. In `main.tf`, add two module blocks, `my_project_dev` and `my_project_prod`, modelled on `dummy_project_dev` and `dummy_project_prod`. Point `source` at the new folders and set `count` so each block only runs for its own mode and `var.project_name == "my_project"`.
+4. Run with `TF_VAR_project_name=my_project`. Without the module blocks in `main.tf`, the new folders are never used.
+
 #### Inputs
 The root module reads five input variables, each set through an environment variable (see `variables.tf`):
 
