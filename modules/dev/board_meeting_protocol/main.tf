@@ -5,12 +5,15 @@ resource "null_resource" "network_setup_dev" {
   }
 
   provisioner "local-exec" {
+    environment = {
+      DOCKER_NETWORK_NAME = var.docker_network_name
+    }
     command = <<EOT
-      if docker network inspect ${var.docker_network_name} >/dev/null 2>&1; then
+      if docker network inspect -- "$DOCKER_NETWORK_NAME" >/dev/null 2>&1; then
         echo "Network exists. Deleting..."
-        docker network rm ${var.docker_network_name}
+        docker network rm -- "$DOCKER_NETWORK_NAME"
       fi
-      docker network create --driver bridge ${var.docker_network_name}
+      docker network create --driver bridge -- "$DOCKER_NETWORK_NAME"
     EOT
   }
 }
