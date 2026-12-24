@@ -11,9 +11,12 @@ resource "null_resource" "create_ml_homelab_root" {
     always_run = timestamp()
   }
   provisioner "local-exec" {
+    environment = {
+      TARGET_DIR = var.ml_homelab_root
+    }
     command = <<EOT
-mkdir -p ${var.ml_homelab_root}
-chmod 755 ${var.ml_homelab_root}
+mkdir -p -- "$TARGET_DIR"
+chmod 755 -- "$TARGET_DIR"
 EOT
   }
 }
@@ -24,9 +27,12 @@ resource "null_resource" "create_raw_data_dir" {
     always_run = timestamp()
   }
   provisioner "local-exec" {
+    environment = {
+      TARGET_DIR = local.shared_template_vars.raw_data
+    }
     command = <<EOT
-mkdir -p ${local.shared_template_vars.raw_data}
-chmod 755 ${local.shared_template_vars.raw_data}
+mkdir -p -- "$TARGET_DIR"
+chmod 755 -- "$TARGET_DIR"
 EOT
   }
   depends_on = [null_resource.create_ml_homelab_root]
@@ -38,9 +44,12 @@ resource "null_resource" "create_clean_data_dir" {
     always_run = timestamp()
   }
   provisioner "local-exec" {
+    environment = {
+      TARGET_DIR = local.shared_template_vars.clean_data
+    }
     command = <<EOT
-mkdir -p ${local.shared_template_vars.clean_data}
-chmod 755 ${local.shared_template_vars.clean_data}
+mkdir -p -- "$TARGET_DIR"
+chmod 755 -- "$TARGET_DIR"
 EOT
   }
   depends_on = [null_resource.create_ml_homelab_root]
@@ -52,9 +61,12 @@ resource "null_resource" "create_models_dir" {
     always_run = timestamp()
   }
   provisioner "local-exec" {
+    environment = {
+      TARGET_DIR = local.shared_template_vars.models
+    }
     command = <<EOT
-mkdir -p ${local.shared_template_vars.models}
-chmod 755 ${local.shared_template_vars.models}
+mkdir -p -- "$TARGET_DIR"
+chmod 755 -- "$TARGET_DIR"
 EOT
   }
   depends_on = [null_resource.create_ml_homelab_root]
@@ -66,9 +78,12 @@ resource "null_resource" "create_configs_dir" {
     always_run = timestamp()
   }
   provisioner "local-exec" {
+    environment = {
+      TARGET_DIR = local.configs_dir
+    }
     command = <<EOT
-mkdir -p ${local.configs_dir}
-chmod 755 ${local.configs_dir}
+mkdir -p -- "$TARGET_DIR"
+chmod 755 -- "$TARGET_DIR"
 EOT
   }
   depends_on = [null_resource.create_ml_homelab_root]
@@ -80,9 +95,12 @@ resource "null_resource" "create_terraform_logs_dir" {
     always_run = timestamp()
   }
   provisioner "local-exec" {
+    environment = {
+      TARGET_DIR = local.shared_template_vars.terraform_logs
+    }
     command = <<EOT
-mkdir -p ${local.shared_template_vars.terraform_logs}
-chmod 755 ${local.shared_template_vars.terraform_logs}
+mkdir -p -- "$TARGET_DIR"
+chmod 755 -- "$TARGET_DIR"
 EOT
   }
   depends_on = [null_resource.create_ml_homelab_root]
@@ -94,9 +112,12 @@ resource "null_resource" "create_data_logs_dir" {
     always_run = timestamp()
   }
   provisioner "local-exec" {
+    environment = {
+      TARGET_DIR = local.shared_template_vars.data_logs
+    }
     command = <<EOT
-mkdir -p ${local.shared_template_vars.data_logs}
-chmod 755 ${local.shared_template_vars.data_logs}
+mkdir -p -- "$TARGET_DIR"
+chmod 755 -- "$TARGET_DIR"
 EOT
   }
   depends_on = [null_resource.create_ml_homelab_root]
@@ -108,9 +129,12 @@ resource "null_resource" "create_training_logs_dir" {
     always_run = timestamp()
   }
   provisioner "local-exec" {
+    environment = {
+      TARGET_DIR = local.shared_template_vars.training_logs
+    }
     command = <<EOT
-mkdir -p ${local.shared_template_vars.training_logs}
-chmod 755 ${local.shared_template_vars.training_logs}
+mkdir -p -- "$TARGET_DIR"
+chmod 755 -- "$TARGET_DIR"
 EOT
   }
   depends_on = [null_resource.create_ml_homelab_root]
@@ -122,9 +146,12 @@ resource "null_resource" "create_serving_logs_dir" {
     always_run = timestamp()
   }
   provisioner "local-exec" {
+    environment = {
+      TARGET_DIR = local.shared_template_vars.serving_logs
+    }
     command = <<EOT
-mkdir -p ${local.shared_template_vars.serving_logs}
-chmod 755 ${local.shared_template_vars.serving_logs}
+mkdir -p -- "$TARGET_DIR"
+chmod 755 -- "$TARGET_DIR"
 EOT
   }
   depends_on = [null_resource.create_ml_homelab_root]
@@ -136,9 +163,12 @@ resource "null_resource" "create_ui_logs_dir" {
     always_run = timestamp()
   }
   provisioner "local-exec" {
+    environment = {
+      TARGET_DIR = local.shared_template_vars.ui_logs
+    }
     command = <<EOT
-mkdir -p ${local.shared_template_vars.ui_logs}
-chmod 755 ${local.shared_template_vars.ui_logs}
+mkdir -p -- "$TARGET_DIR"
+chmod 755 -- "$TARGET_DIR"
 EOT
   }
   depends_on = [null_resource.create_ml_homelab_root]
@@ -150,9 +180,12 @@ resource "null_resource" "create_pipeline_logs_dir" {
     always_run = timestamp()
   }
   provisioner "local-exec" {
+    environment = {
+      TARGET_DIR = local.shared_template_vars.pipeline_logs
+    }
     command = <<EOT
-mkdir -p ${local.shared_template_vars.pipeline_logs}
-chmod 755 ${local.shared_template_vars.pipeline_logs}
+mkdir -p -- "$TARGET_DIR"
+chmod 755 -- "$TARGET_DIR"
 EOT
   }
   depends_on = [null_resource.create_ml_homelab_root]
